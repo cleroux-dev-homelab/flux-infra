@@ -1,6 +1,8 @@
 ---
 keys: &keys
-  - age1w25xrwp4207snq0nr7ext6slkph3n5zw0u6t358k46p7v9zx0udstxpw5c # gcleroux
+  - age1yubikey1qfvn5twkzuygk46gtqr3sxzzjugm2wfmltqdxsa23lrf96ffnpqecdlfegf # YubiKey
+  - age17z388m07ucvsk6t69knt0h8r006m4ejswq8fvfcfyavv45fxr4useyxtm9 # admin, the backup if the YubiKey is lost
+  - age193dn0vnyqj5kcf4lzze9c2vl3qat7pjkcf4ewp47jel8v2cdqggsgjj3yf # the cluster, from the sops-age Secret
 
 creation_rules:
   - path_regex: .*.env$
