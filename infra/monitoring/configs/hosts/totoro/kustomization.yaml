@@ -4,4 +4,5 @@ namespace: monitoring
 
 resources:
   - ./node-exporter.yaml
+  - ./smartctl-exporter.yaml
   - ./rules.yaml

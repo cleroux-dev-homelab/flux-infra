@@ -1,0 +1,11 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMStaticScrape
+metadata:
+  name: totoro-smartctl-exporter-metrics
+spec:
+  jobName: smartctl
+  targetEndpoints:
+    - targets:
+        - "totoro.lan:9101"
+      path: /metrics
+      interval: 60s
