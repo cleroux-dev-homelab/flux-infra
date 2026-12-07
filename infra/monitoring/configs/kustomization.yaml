@@ -35,3 +35,15 @@ configMapGenerator:
       annotations:
         grafana_folder: "DNS"
         kustomize.toolkit.fluxcd.io/substitute: disabled
+
+  - name: storage-grafana-dashboards
+    files:
+      - ./dashboards/storage/smartctl.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+        app.kubernetes.io/part-of: flux
+        app.kubernetes.io/component: monitoring
+      annotations:
+        grafana_folder: "Storage"
+        kustomize.toolkit.fluxcd.io/substitute: disabled
