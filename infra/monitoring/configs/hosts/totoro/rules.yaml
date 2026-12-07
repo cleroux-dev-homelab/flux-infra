@@ -8,8 +8,11 @@ spec:
   groups:
     - name: backups
       rules:
+        # howl is only pulled while it's awake on its dock
         - alert: BackupTooOld
-          expr: time() - btrbk_newest_backup_timestamp_seconds > 26 * 3600
+          expr: |
+            time() - btrbk_newest_backup_timestamp_seconds{backup!="howl"} > 26 * 3600
+              or time() - btrbk_newest_backup_timestamp_seconds{backup="howl"} > 7 * 24 * 3600
           labels:
             severity: warning
           annotations:
@@ -18,6 +21,7 @@ spec:
           expr: |
             absent(btrbk_newest_backup_timestamp_seconds{backup="calcifer"})
               or absent(btrbk_newest_backup_timestamp_seconds{backup="nixos-worker-01"})
+              or absent(btrbk_newest_backup_timestamp_seconds{backup="howl"})
           for: 1h
           labels:
             severity: warning
