@@ -98,8 +98,7 @@ spec:
           expr: |
             absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/srv/Photos"})
               or absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/srv/Backups"})
-              or absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/srv/Movies"})
-              or absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/srv/Shows"})
+              or absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/srv/Media"})
               or absent(node_filesystem_size_bytes{instance="totoro.lan:9100", mountpoint="/mnt/games"})
           for: 10m
           labels:
