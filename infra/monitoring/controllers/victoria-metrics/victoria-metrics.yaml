@@ -55,6 +55,13 @@ spec:
       enabled: false
     vmsingle:
       enabled: true
+    vmagent:
+      spec:
+        resources:
+          requests:
+            cpu: 100m
+          limits:
+            cpu: "1"
     grafana:
       enabled: true
       envFromSecret: grafana-oidc
