@@ -1,0 +1,76 @@
+---
+# The nodes run no firewall of their own (calcifer guards the cluster VLAN), so every pod could
+# reach their services. The API server stays open: pods use it through the kubernetes service.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-pods-node-ssh
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egressDeny:
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "22"
+              protocol: TCP
+            # rpcbind
+            - port: "111"
+              protocol: ANY
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-pods-node-metrics
+spec:
+  # Only VictoriaMetrics and metrics-server scrape the kubelet and the node's exporters
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: NotIn
+        values:
+          - monitoring
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egressDeny:
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "9022" # node-exporter
+              protocol: TCP
+            - port: "9963" # Cilium operator and Envoy
+              endPort: 9964
+              protocol: TCP
+            - port: "10250" # kubelet
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-pods-node-hubble
+spec:
+  # Only Hubble Relay reads the agents' flows
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: NotIn
+        values:
+          - kube-system
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egressDeny:
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "4244"
+              protocol: TCP

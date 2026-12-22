@@ -5,6 +5,7 @@ resources:
   - ./bgp.yaml
   - ./calcifer-access.yaml
   - ./lb-pools.yaml
+  - ./node-access.yaml
   - ./totoro-nfs.yaml
 
 labels:
