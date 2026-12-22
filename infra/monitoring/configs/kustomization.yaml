@@ -6,6 +6,7 @@ resources:
   - ./hosts/calcifer
   - ./hosts/nixos-worker-01
   - ./hosts/totoro
+  - ./network-policy.yaml
   - ./podmonitor.yaml
 
 configMapGenerator:
