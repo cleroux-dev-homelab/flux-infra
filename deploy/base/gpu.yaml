@@ -1,0 +1,23 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: gpu-controllers
+  namespace: flux-system
+  labels:
+    app.kubernetes.io/component: gpu
+spec:
+  # drm-exporter's ServiceMonitor, and its dashboard in the monitoring namespace
+  dependsOn:
+    - name: crds-controllers
+    - name: monitoring-controllers
+  serviceAccountName: flux-infra
+  interval: 1m
+  retryInterval: 30s
+  timeout: 30s
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-infra
+  path: infra/gpu/controllers

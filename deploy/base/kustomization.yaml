@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./crds.yaml
   - ./database.yaml
+  - ./gpu.yaml
   - ./ingress.yaml
   - ./monitoring.yaml
   - ./network.yaml

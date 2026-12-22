@@ -1,0 +1,56 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: home-operations
+  namespace: flux-system
+spec:
+  interval: 12h
+  type: oci
+  url: oci://ghcr.io/home-operations/charts
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: drm-exporter
+  namespace: flux-system
+spec:
+  targetNamespace: intel-gpu-system
+  interval: 1h
+  chart:
+    spec:
+      chart: drm-exporter
+      version: "0.3.7" # {"$imagepolicy": "flux-system:drm-exporter:tag"}
+      sourceRef:
+        kind: HelmRepository
+        name: home-operations
+      interval: 12h
+  values:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+        # Every GPU, from the device plugin: a hostPath /dev/dri can't be opened without privileged
+        gpu.intel.com/monitoring: 1
+    # Engine use and power come from the perf PMU, which needs only PERFMON. The chart's MSR
+    # path (SYS_RAWIO and /dev/cpu) would need privileged for the same reason as /dev/dri, and
+    # only adds the package temperature, which node-exporter already reads from coretemp.
+    securityContext:
+      privileged: false
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+          - ALL
+        add:
+          - PERFMON
+    monitoring:
+      serviceMonitor:
+        enabled: true
+      dashboards:
+        enabled: true
+        # Grafana's dashboard sidecar only reads its own namespace
+        namespace: monitoring
+        annotations:
+          grafana_folder: GPU

@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ./drm-exporter
+  - ./intel-gpu-plugin
+
+labels:
+  - pairs:
+      app.kubernetes.io/component: gpu
+      toolkit.fluxcd.io/tenant: infra

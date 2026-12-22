@@ -7,6 +7,8 @@ resources:
   - ./image-automation.yaml
   - ./cert-manager.yaml
   - ./cloudnative-pg.yaml
+  - ./drm-exporter.yaml
   - ./envoy-gateway.yaml
+  - ./intel-gpu-plugin.yaml
   - ./prometheus-operator-crds.yaml
   - ./victoria-metrics.yaml
