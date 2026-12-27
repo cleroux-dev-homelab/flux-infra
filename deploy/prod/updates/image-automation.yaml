@@ -35,8 +35,8 @@ spec:
         {{ end -}}
         {{ end -}}
       author:
-        email: fluxcdbot@noreply.cleroux.dev
-        name: fluxcdbot
+        email: "" # Required, but commits need no mailbox
+        name: flux
     push:
       branch: main
   update:
