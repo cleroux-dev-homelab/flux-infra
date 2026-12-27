@@ -5,7 +5,7 @@ metadata:
     namespace: monitoring
 type: Opaque
 stringData:
-    smtp-password: ENC[AES256_GCM,data:kU5Yie0b1DBzU7UUj8J+sFHIGGSx61Ylzg==,iv:RmU5nt+PfuhRs0aJ2RC6q1OT04riiSIg3m+UOeMSouo=,tag:G1qOPp4ZtQrxm/MRORKTBg==,type:str]
+    smtp-password: ENC[AES256_GCM,data:c5NZfvROACvO8oA/q8tEkDuz5JaMVaCUmQ==,iv:zGESPdNG3AhX2PLvNcYS8waNDUl6nCv9DOOJuaC8oHo=,tag:ZSfsUT3S6j2iiF9lr8hVDw==,type:str]
     healthchecks-url: ENC[AES256_GCM,data:RMWHd/2j9Q00kEb25B1KqlwOX6/xltPC4nwRkzVC7RUu4GXAJUxSBx6VN2ZdKpyINCJKGDSj0Ug=,iv:du78zx0GcZjEIVzB400PuwMVth/reWLmg7MpADDS5sw=,tag:DfTpd5VTc4L7gezIFDHEuA==,type:str]
 sops:
     age:
@@ -38,6 +38,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age193dn0vnyqj5kcf4lzze9c2vl3qat7pjkcf4ewp47jel8v2cdqggsgjj3yf
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-11-22T21:05:39Z"
-    mac: ENC[AES256_GCM,data:FpKOzryfeVHKaceD2J/v2pvSM8OIp/+vg523w4Pe4Ja+zZ5nz/eKpCoihVzFUvYJyUw8YLU4ZBLezBuke53ZT/vLCvrmFzFsxlDZojmI1ZBlNUPYvFB+N/M8Md7e2TAdYdecG2QmNHjJ8Tf6IPnGp+sqaHxwC9kXKcxmhtrIlrA=,iv:c/We9ObN4PdX/Gds/1zy0NE/sBIZg1MqWhum6BB9bCM=,tag:ZtNeh/DZm5FJ6SD0yKeLfA==,type:str]
+    lastmodified: "2026-12-27T20:06:10Z"
+    mac: ENC[AES256_GCM,data:MG4c6HXntCzuZmaGPgye4u3Op1tZcB6PI9s3bachMctk+5t5tdjrMrjP+R186nk7/SMEdPUbvyXCXWjjLF7VIJHu2SE9O/AMsxAQrWcoO1EaWqd3lqRYP+RTV79kZS0YqeMH1ZdE/zqHEfZBnVSMLDg9AN3KNSxFMOQkxWxBHug=,iv:dObUfINFcJ3UuSK8dY/oPI0ch7PK8AAtejF8aAxYZ+8=,tag:mNZe4rb+qt/nmaBkMxVYTA==,type:str]
     version: 3.13.3
